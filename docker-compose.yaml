@@ -1,0 +1,21 @@
+services:
+  mihomo:
+    container_name: mihomo
+    image: docker.io/metacubex/mihomo:v1.19.25
+    restart: unless-stopped
+    network_mode: host
+    pid: host
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./config:/root/.config/mihomo
+
+  metacubexd:
+    container_name: metacubexd
+    image: ghcr.io/metacubex/metacubexd
+    restart: unless-stopped
+    ports:
+      - "9097:80"
